@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Log In</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root{
+      --bg: #0b1116;
+      --panel: #0f1720;
+      --text: #e6eef2;
+      --muted: #a9b3b8;
+      --accent: #ff7a18;
+      --accent-2: #ff5a00;
+      --input-bg: #0c1318;
+      --border: rgba(255,255,255,0.06);
+      --shadow: 0 8px 24px rgba(2,6,12,0.7);
+      --radius: 10px;
+    }
+
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #061016 0%, var(--bg) 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .container{
+      width:100%;
+      max-width:420px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      padding:28px;
+      border-radius:var(--radius);
+    }
+
+    h1{
+      margin:0 0 12px 0;
+      font-size:1.6rem;
+      color:var(--text);
+      text-align:left;
+    }
+
+    label{
+      display:block;
+      font-size:0.9rem;
+      color:var(--muted);
+      margin:12px 0 6px;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"]{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      background:var(--input-bg);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,0.04);
+      outline:none;
+      box-sizing:border-box;
+    }
+    input::placeholder{ color: rgba(230,238,242,0.45); }
+
+    .btn{
+      display:inline-block;
+      width:100%;
+      text-align:center;
+      margin-top:16px;
+      padding:10px 12px;
+      border-radius:8px;
+      color:#fff !important;
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      text-decoration:none;
+      border:0;
+      cursor:pointer;
+      box-shadow: 0 8px 20px rgba(255,122,24,0.12);
+      font-weight:600;
+    }
+
+    p { color:var(--muted); margin-top:14px; font-size:0.95rem; text-align:left; }
+    a { color:var(--accent); text-decoration:underline; }
+
+    .flash {
+      padding:10px 12px;
+      border-radius:8px;
+      margin:10px 0;
+      font-size:0.95rem;
+    }
+    .flash.error {
+      background: linear-gradient(180deg, rgba(255,80,80,0.08), rgba(255,80,80,0.04));
+      color:#ffb6b6;
+      border:1px solid rgba(255,80,80,0.12);
+    }
+    .flash.success {
+      background: linear-gradient(180deg, rgba(40,200,120,0.06), rgba(40,200,120,0.03));
+      color:#cfead6;
+      border:1px solid rgba(40,200,120,0.08);
+    }
+
+    @media (max-width:480px){
+      .container{ padding:18px; }
+      h1{ font-size:1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Sign in</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="/login" autocomplete="off">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required maxlength="150" autofocus>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required minlength="6">
+
+      <button class="btn" type="submit">Log In</button>
+    </form>
+
+    <p>Don't have an account? <a href="/sign_up">Create one</a></p>
+  </div>
+
+  <script>
+    // minor UX: prevent submission when fields are empty (server still validates)
+    const form = document.querySelector('form');
+    form.addEventListener('submit', (e) => {
+      const email = document.getElementById('email').value.trim();
+      const pw = document.getElementById('password').value;
+      if (!email || !pw) {
+        e.preventDefault();
+        alert('Please fill in both email and password.');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root{
+      --bg: #071018;
+      --panel: #0f1720;
+      --text: #e6eef2;
+      --muted: #bfb7ad;
+      --accent: #ff7a18;
+      --accent-2: #ff5a00;
+      --input-bg: #0c1318;
+      --border: rgba(255,255,255,0.06);
+      --shadow: 0 10px 30px rgba(2,6,12,0.7);
+      --radius: 12px;
+    }
+
+    html,body{height:100%; margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    body{
+      background: linear-gradient(180deg,#041016 0%,var(--bg) 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .container{
+      width:100%;
+      max-width:480px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      padding:28px;
+      border-radius:var(--radius);
+    }
+
+    h1{
+      margin:0 0 12px 0;
+      font-size:1.4rem;
+      color:var(--text);
+      text-align:left;
+    }
+
+    label{
+      display:block;
+      font-size:0.9rem;
+      color:var(--muted);
+      margin:12px 0 6px;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"]{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      background:var(--input-bg);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,0.04);
+      outline:none;
+      box-sizing:border-box;
+    }
+    input::placeholder{ color: rgba(230,238,242,0.38); }
+
+    .btn{
+      display:inline-block;
+      width:100%;
+      text-align:center;
+      margin-top:16px;
+      padding:10px 12px;
+      border-radius:8px;
+      color:#fff !important;
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      text-decoration:none;
+      border:0;
+    }
+
+    .flash{
+      padding:10px 12px;
+      border-radius:8px;
+      margin-bottom:16px;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .flash.success{ background:#1e3a8a; }
+    .flash.error{ background:#991b1b; }
+    .flash.info{ background:#1e40af; }
+    .flash.warning{ background:#ca8a04; }
+
+    @media (prefers-color-scheme: dark) {
+      :root{
+        --bg: #0a0a0a;
+        --panel: #1c1c1c;
+        --text: #e0e0e0;
+        --muted: #a0a0a0;
+        --accent: #ff8c00;
+        --accent-2: #ff6f00;
+        --input-bg: #121212;
+        --border: rgba(255,255,255,0.1);
+        --shadow: 0 10px 30px rgba(0,0,0,0.7);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Create an account</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="/register" autocomplete="off">
+      <label for="username">Full name</label>
+      <input id="username" name="username" type="text" required maxlength="100">
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required maxlength="150">
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required minlength="6">
+
+      <label for="confirm">Confirm password</label>
+      <input id="confirm" name="confirm" type="password" required minlength="6">
+
+      <button class="btn" type="submit">Sign Up</button>
+    </form>
+
+    <p><a href="/">Already have an account? Log in</a></p>
+  </div>
+
+  <script>
+    // small client-side check to improve UX (server still validates)
+    const form = document.querySelector('form');
+    form.addEventListener('submit', (e) => {
+      const p = document.getElementById('password').value;
+      const c = document.getElementById('confirm').value;
+      if (p !== c) {
+        e.preventDefault();
+        alert('Passwords do not match');
+      }
+    });
+  </script>
+</body>
+</html>
